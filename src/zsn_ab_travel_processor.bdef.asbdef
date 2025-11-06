@@ -1,0 +1,41 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+
+define behavior for ZSN_AB_TRAVEL_PROCESSOR alias Travel
+implementation in class zbp_sn_ab_trav_proc unique
+
+{
+  use create (augment);
+  use update;
+  //if manager ask to disallow delete button for processor app
+  //we will comment below line, not change the base bdef.
+  use delete;
+  use action copyTravel;
+  use action activate;
+  use action prepare;
+  use action edit;
+  use action discard;
+  use action resume;
+
+  use association _Booking { create; with draft;}
+}
+
+define behavior for ZSN_AB_BOOKING_PROCESSOR alias Booking
+{
+  use update;
+  use delete;
+
+  use association _Travel;
+  use association _BookingSuppl { create; with draft;}
+}
+
+define behavior for ZSN_AB_BOOKSUPPL_PROCESSOR alias BookingSuppl
+{
+  use update;
+  use delete;
+
+  use association _Travel;
+  use association _Booking;
+}

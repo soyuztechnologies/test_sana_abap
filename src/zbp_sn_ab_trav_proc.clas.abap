@@ -1,0 +1,5 @@
+CLASS zbp_sn_ab_trav_proc DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zsn_ab_travel_processor.
+ENDCLASS.
+
+CLASS zbp_sn_ab_trav_proc IMPLEMENTATION.
+ENDCLASS.

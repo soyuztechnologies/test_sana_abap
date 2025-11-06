@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition'
+define service ZSN_AB_SRV_DEF {
+  expose ZCL_SN_AB_CALL_SQL as MyService;
+}

@@ -1,0 +1,71 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo: { 
+    typeName: 'Booking',
+    typeNamePlural: 'Bookings',
+    title: { value : 'BookingId' },
+    description: { value : 'BookingStatus' }
+}
+annotate entity ZSN_AB_BOOKING_PROCESSOR
+    with 
+{
+    @UI.facet: [
+        { 
+            purpose: #STANDARD,
+            type: #COLLECTION,
+            position: 10,
+            label: 'Booking Data',
+            id: 'bookings'
+        },
+        { 
+            purpose: #STANDARD,
+            type: #FIELDGROUP_REFERENCE,
+            position: 10,
+            label: 'Booking Basic',
+            parentId: 'bookings',
+            targetQualifier: 'basic'
+        },
+        { 
+            purpose: #STANDARD,
+            type: #FIELDGROUP_REFERENCE,
+            position: 20,
+            label: 'Pricing',
+            parentId: 'bookings',
+            targetQualifier: 'pricing'
+        },
+        { 
+            purpose: #STANDARD,
+            type: #LINEITEM_REFERENCE,
+            position: 20,
+            label: 'Supplements',
+            targetElement: '_BookingSuppl'
+        }
+    ]
+    @UI.lineItem: [{ position: 10 }]
+    @UI.fieldGroup: [{ position: 10, qualifier: 'basic' }]
+    BookingId;
+    @UI.lineItem: [{ position: 20 }]
+    @UI.fieldGroup: [{ position: 20, qualifier: 'basic' }]
+    BookingDate;
+    @UI.lineItem: [{ position: 30 }]
+    @UI.fieldGroup: [{ position: 30, qualifier: 'basic' }]
+    CustomerId;
+    @UI.lineItem: [{ position: 40 }]
+    @UI.fieldGroup: [{ position: 10, qualifier: 'pricing' }]
+    CarrierId;
+    @UI.lineItem: [{ position: 50 }]
+    @UI.fieldGroup: [{ position: 20, qualifier: 'pricing' }]
+    ConnectionId;
+    @UI.lineItem: [{ position: 60 }]
+    @UI.fieldGroup: [{ position: 30, qualifier: 'pricing' }]
+    FlightDate;
+    @UI.lineItem: [{ position: 70 }]
+    @UI.fieldGroup: [{ position: 40, qualifier: 'pricing' }]
+    FlightPrice;
+    @UI.fieldGroup: [{ position: 50, qualifier: 'pricing' }]
+    CurrencyCode;
+    @UI.fieldGroup: [{ position: 40, qualifier: 'basic' }]
+    BookingStatus;
+//    LastChangedAt;
+    
+    
+}

@@ -1,0 +1,107 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo:{ 
+    typeName: 'Travel',
+    typeNamePlural: 'Travel Requests',
+    title: { value: 'TravelId' },
+    description: { value: 'Description' }    
+}
+annotate entity ZSN_AB_TRAVEL_PROCESSOR
+    with 
+{
+    @UI.facet: [{ 
+        purpose: #STANDARD,
+        type: #COLLECTION,
+        id: 'spiderman',
+        position: 10,
+        label: 'General Information'
+    },{ 
+        purpose: #HEADER,
+        type: #DATAPOINT_REFERENCE,
+        position: 10,
+        label: 'Overall Status',
+        targetQualifier: 'myStatus'
+    },{ 
+        purpose: #HEADER,
+        type: #DATAPOINT_REFERENCE,
+        position: 20,
+        label: 'Total Price',
+        targetQualifier: 'price'
+    },{ 
+        purpose: #STANDARD,
+        type: #IDENTIFICATION_REFERENCE,
+        id: 'basefields',
+        position: 10,
+        parentId: 'spiderman',
+        label: 'Basic Data'    
+    },{ 
+        purpose: #STANDARD,
+        type: #FIELDGROUP_REFERENCE,
+        id: 'fg1',
+        position: 20,
+        parentId: 'spiderman',
+        label: 'Dates',
+        targetQualifier: 'superman'    
+    },{ 
+        purpose: #STANDARD,
+        type: #FIELDGROUP_REFERENCE,
+        id: 'fg2',
+        position: 30,
+        parentId: 'spiderman',
+        label: 'Price Data',
+        targetQualifier: 'pokymon'    
+    },{ 
+        purpose: #STANDARD,
+        type: #LINEITEM_REFERENCE,
+        position: 20,
+        label: 'Bookings',
+        targetElement: '_Booking'
+    }]
+    
+    @UI.selectionField: [{ position: 10 }]
+    @UI.lineItem: [{ position: 10 },
+    { type: #FOR_ACTION, label: 'Copy Travel', dataAction: 'copyTravel' }]
+    @UI.identification: [{ position: 10 }]
+    TravelId;
+    @UI.selectionField: [{ position: 20 }]
+    @UI.lineItem: [{ position: 20 }]
+    @UI.identification: [{ position: 30 }]
+    AgencyId;
+    @UI.selectionField: [{ position: 30 }]
+    @UI.lineItem: [{ position: 30 }]
+    @UI.identification: [{ position: 40 }]
+    CustomerId;
+    @UI.lineItem: [{ position: 40 }]
+    @UI.fieldGroup: [{ position: 10, qualifier: 'superman' }]
+    BeginDate;
+    @UI.fieldGroup: [{ position: 20, qualifier: 'superman' }]
+    EndDate;
+    @UI.fieldGroup: [{ position: 10, qualifier: 'pokymon' }]
+    BookingFee;
+    @UI.selectionField: [{ position: 40 }]
+    @UI.lineItem: [{ position: 50 }]
+    @UI.fieldGroup: [{ position: 20, qualifier: 'pokymon' }]
+    @UI.dataPoint: { qualifier: 'price', criticality: 'IconColor' }
+    TotalPrice;
+    @UI.fieldGroup: [{ position: 30, qualifier: 'pokymon' }]
+    CurrencyCode;
+    @UI.identification: [{ position: 20 }]
+    Description;
+    @UI.selectionField: [{ position: 50 }]
+    @UI.lineItem: [{ position: 60, criticality: 'IconColor' }]
+    StatusText;
+    @UI.fieldGroup: [{ position: 30, qualifier: 'superman' }]
+    @UI.dataPoint: { qualifier: 'myStatus', criticality: 'IconColor' }
+    OverallStatus;
+    @UI.lineItem: [{ position: 80 , importance: #HIGH }]
+    @EndUserText.label: 'CO2Tax'
+    CO2Tax;
+    @UI.lineItem: [{ position: 90 , importance: #HIGH }]
+    @EndUserText.label: 'Day of Flight'
+    dayOfTheFlight;
+//    CreatedBy;
+//    CreatedAt;
+//    LastChangedBy;
+//    LastChangedAt;
+    
+    
+}
